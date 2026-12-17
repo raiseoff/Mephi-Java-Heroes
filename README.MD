@@ -103,21 +103,31 @@
 
 ## Сборка и запуск
 
-1. Скомпилировать классы:
-   ```powershell
-   javac -encoding UTF-8 -cp libs/heroes_task_lib-1.0-SNAPSHOT.jar -d out/classes src/programs/*.java
-   ```
+### Вариант 1: использовать готовый JAR из репозитория
 
+Собранный JAR уже лежит в репозитории: `artifacts/heroes_student_task.jar`.
+
+1. Скопировать его в `heroes/jars/obf.jar` (заменив старый):
+2. Запустить игру:
+```powershell
+cd ..\heroes
+java -jar "Heroes Battle-1.0.0.jar"
+```
+
+### Вариант 2: собрать JAR заново
+
+1. Скомпилировать классы (из корня `heroes_student_task`):
+```powershell
+javac -encoding UTF-8 -cp libs/heroes_task_lib-1.0-SNAPSHOT.jar -d out/classes src/programs/*.java
+```
 2. Упаковать JAR:
-   ```powershell
-   jar cf out/artifacts/heroes_student_task_jar/heroes_student_task.jar -C out/classes .
-   ```
-
-3. Скопировать JAR в `heroes/jars/obf.jar` (заменив старый).
-
+```powershell
+jar cf out/artifacts/heroes_student_task_jar/heroes_student_task.jar -C out/classes .
+```
+3. Скопировать JAR в heroes/jars/obf.jar (заменив старый).
 4. Запустить игру:
-   ```powershell
-   java -jar "Heroes Battle-1.0.0.jar"
-   ```
-
+```powershell
+cd ..\heroes
+java -jar "Heroes Battle-1.0.0.jar"
+```
 
